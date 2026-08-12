@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Sarswat — AI Ads & Performance Marketing</title>
+<style>
+  :root{
+    --bg:#05060a; --panel:#0a0e18; --panel2:#0f1420; --line:#1b2333;
+    --txt:#e6f1ff; --mut:#7f8ca8; --cyan:#22d3ee; --pink:#ff2e97; --violet:#8b5cf6;
+    --neon:linear-gradient(90deg,#22d3ee,#8b5cf6,#ff2e97);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;position:relative}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'Consolas','Courier New',monospace}
+
+  /* animated grid + glow background */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(34,211,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.06) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%);
+    animation:gridmove 18s linear infinite}
+  body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(600px 400px at 85% -5%,rgba(255,46,151,.14),transparent 70%),radial-gradient(700px 500px at 10% 10%,rgba(34,211,238,.12),transparent 70%)}
+  @keyframes gridmove{from{background-position:0 0,0 0}to{background-position:44px 44px,44px 44px}}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(5,6,10,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:18px}
+  .logo b{background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:13.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+  .nav-links a:not(.btn):hover{color:var(--cyan);text-shadow:0 0 12px rgba(34,211,238,.7)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* buttons — angular neon */
+  .btn{position:relative;display:inline-block;padding:13px 26px;font-weight:700;font-size:14px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;color:#04070d;background:var(--neon);background-size:200% auto;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:.25s;animation:sheen 6s linear infinite}
+  .btn:hover{background-position:right center;box-shadow:0 0 26px rgba(34,211,238,.5),0 0 40px rgba(255,46,151,.25);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan);padding:12px 25px;box-shadow:inset 0 0 12px rgba(34,211,238,.12)}
+  .btn-ghost:hover{background:rgba(34,211,238,.08);box-shadow:0 0 22px rgba(34,211,238,.4)}
+  @keyframes sheen{to{background-position:200% center}}
+
+  /* hero */
+  header.hero{padding:100px 0 80px;position:relative}
+  .pill{display:inline-flex;gap:9px;align-items:center;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.35);color:var(--cyan);padding:7px 16px;border-radius:30px;font-size:12.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:26px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.4s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.35}}
+  h1{font-size:clamp(34px,6vw,62px);line-height:1.05;font-weight:800;letter-spacing:-1.5px}
+  h1 em{font-style:normal;background:var(--neon);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite;text-shadow:0 0 40px rgba(139,92,246,.4)}
+  .term{font-family:'Consolas',monospace;color:var(--cyan);font-size:15px;margin:26px 0 8px;letter-spacing:.5px}
+  .term::before{content:"> "}
+  .caret{display:inline-block;width:9px;height:17px;background:var(--pink);margin-left:2px;vertical-align:-2px;animation:blink 1s step-end infinite;box-shadow:0 0 8px var(--pink)}
+  .sub{color:var(--mut);font-size:clamp(16px,2vw,19px);margin:14px 0 32px;max-width:660px}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap}
+
+  section{padding:70px 0;position:relative}
+  .eyebrow{font-family:'Consolas',monospace;color:var(--pink);font-weight:700;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+  .eyebrow::before{content:"// "}
+  h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+  .lead{color:var(--mut);max-width:660px;margin-bottom:38px}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  .reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}.reveal.d6{transition-delay:.48s}
+
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.g3{grid-template-columns:1fr}}
+
+  /* neon cards */
+  .card{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:24px;transition:.28s;overflow:hidden;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon);opacity:.5;transition:.28s}
+  .card:hover{border-color:rgba(34,211,238,.5);transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 24px rgba(34,211,238,.15)}
+  .card:hover::before{opacity:1;box-shadow:0 0 16px var(--cyan)}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14.5px}
+  .ic{width:46px;height:46px;border-radius:11px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+
+  /* marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(139,92,246,.04);padding:14px 0;white-space:nowrap}
+  .marquee div{display:inline-block;animation:scroll 26s linear infinite;font-family:'Consolas',monospace;font-size:14px;letter-spacing:2px;color:var(--mut)}
+  .marquee span{margin:0 26px;color:var(--cyan)}
+  .marquee span b{color:var(--pink)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* feature */
+  .feature{position:relative;background:linear-gradient(160deg,#0c1120,#080a12);border:1px solid var(--line);border-radius:18px;padding:36px;overflow:hidden}
+  .feature::after{content:"";position:absolute;top:-40%;right:-10%;width:340px;height:340px;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 60%)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+  @media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+  .step{position:relative;background:rgba(34,211,238,.04);border:1px solid var(--line);border-radius:11px;padding:15px;text-align:center;transition:.25s}
+  .step:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.2)}
+  .step b{display:block;font-family:'Consolas',monospace;color:var(--cyan);font-size:12px;margin-bottom:5px;letter-spacing:1px}
+  .step span{font-size:13px;color:var(--mut)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:26px 20px;transition:.28s}
+  .stat:hover{border-color:rgba(255,46,151,.5);box-shadow:0 0 26px rgba(255,46,151,.15)}
+  .stat b{display:block;font-size:34px;font-weight:800;background:var(--neon);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Consolas',monospace}
+  .stat span{font-size:13.5px;color:var(--mut)}
+
+  /* work videos */
+  .vid{aspect-ratio:9/16;max-height:360px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;background:#000;transition:.28s}
+  .card:hover .vid{border-color:rgba(34,211,238,.4)}
+  .vid iframe{width:100%;height:100%;border:0;display:block}
+  .tag{display:inline-block;font-family:'Consolas',monospace;font-size:11.5px;color:var(--cyan);background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.25);padding:4px 11px;border-radius:20px;margin-top:8px}
+  .more-line{text-align:center;color:var(--mut);margin-top:30px;font-size:15px}
+  .more-line a{color:var(--pink);font-weight:600}
+  .more-line a:hover{text-shadow:0 0 12px rgba(255,46,151,.7)}
+
+  /* contact */
+  .contact{position:relative;background:linear-gradient(160deg,#0c1120,#080a12);border:1px solid var(--line);border-radius:20px;padding:52px 40px;text-align:center;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 50% 0%,rgba(34,211,238,.12),transparent 70%)}
+  .contact>*{position:relative}
+  .contact .cta-row{justify-content:center;margin-top:26px}
+  .contact-info{margin-top:22px;font-family:'Consolas',monospace;color:var(--mut);font-size:14px}
+  .contact-info b{color:var(--cyan)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:12.5px;text-align:center;font-family:'Consolas',monospace;letter-spacing:1px}
+
+  /* clickable cards */
+  .card[data-modal]{cursor:pointer}
+  .more{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-family:'Consolas',monospace;font-size:12px;color:var(--cyan);letter-spacing:.5px;opacity:.85}
+  .card[data-modal]:hover .more{opacity:1;text-shadow:0 0 10px rgba(34,211,238,.6)}
+
+  /* featured flagship card */
+  .featured-card{position:relative;margin-bottom:18px;cursor:pointer;background:linear-gradient(120deg,rgba(34,211,238,.09),rgba(255,46,151,.09));border:1px solid rgba(34,211,238,.4);border-radius:16px;padding:26px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;overflow:hidden;transition:.28s}
+  .featured-card::after{content:"";position:absolute;top:-50%;right:-8%;width:320px;height:320px;background:radial-gradient(circle,rgba(255,46,151,.16),transparent 60%);pointer-events:none}
+  .featured-card:hover{border-color:var(--cyan);box-shadow:0 0 34px rgba(34,211,238,.22),0 0 50px rgba(255,46,151,.12);transform:translateY(-3px)}
+  .featured-card .fic{font-size:32px;width:64px;height:64px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(5,6,10,.5);border:1px solid rgba(34,211,238,.35);position:relative}
+  .featured-card .fbody{flex:1;min-width:230px;position:relative}
+  .badge{display:inline-block;font-family:'Consolas',monospace;font-size:10.5px;letter-spacing:2px;color:#04070d;background:var(--neon);padding:3px 11px;border-radius:20px;margin-bottom:9px;font-weight:800}
+  .featured-card h3{font-size:20px;margin-bottom:5px}
+  .featured-card p{color:var(--mut);font-size:14.5px;max-width:640px}
+  .featured-card .more{color:var(--pink);font-size:13px;white-space:nowrap;position:relative}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(3,4,8,.82);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;pointer-events:none;transition:.25s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .modal{position:relative;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg,#0c1120,#080a12);border:1px solid rgba(34,211,238,.4);border-radius:16px;padding:36px 34px;box-shadow:0 0 55px rgba(34,211,238,.18);transform:translateY(16px) scale(.98);transition:.28s}
+  .overlay.open .modal{transform:none}
+  .modal::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon)}
+  .m-close{position:absolute;top:14px;right:16px;width:34px;height:34px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);border-radius:8px;font-size:16px;cursor:pointer;transition:.2s}
+  .m-close:hover{color:var(--pink);border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,151,.4)}
+  .modal h3{font-size:24px;margin:6px 0 14px}
+  .modal p{color:#c6cfe1;font-size:15px;margin-bottom:12px}
+  .modal h4{font-family:'Consolas',monospace;color:var(--cyan);font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;margin:20px 0 10px}
+  .modal ul{list-style:none}
+  .modal li{color:var(--mut);font-size:14.5px;padding:5px 0 5px 22px;position:relative}
+  .modal li::before{content:"\25B9";position:absolute;left:2px;color:var(--cyan)}
+  .modal .m-cta{margin-top:22px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">VISHAL<b>_SARSWAT</b></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#engine">AI Engine</a>
+    <a href="#work">Work</a>
+    <a href="#contact" class="btn">Let's talk</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pill reveal in"><i></i> System online · Available for work</div>
+  <h1 class="reveal in d1">I build <em>AI agents</em> that create<br>scroll-stopping video ads.</h1>
+  <div class="term reveal in d2">performance_marketer.exe — AI ads · Meta ads · AI video · UGC<span class="caret"></span></div>
+  <p class="sub reveal in d3">I turn one brief into ad-ready UGC videos, hook-driven scripts, and Meta ad campaigns — faster and cheaper than a full creative team.</p>
+  <div class="cta-row reveal in d4">
+    <a href="#contact" class="btn">Work with me</a>
+    <a href="https://www.linkedin.com/in/vishal-sarswat-21569a2b1/" target="_blank" class="btn btn-ghost">View LinkedIn ↗</a>
+  </div>
+</div></header>
+
+<div class="marquee"><div>
+  <span>AI VIDEO ADS</span><span><b>//</b></span><span>META ADS</span><span><b>//</b></span><span>PERFORMANCE MARKETING</span><span><b>//</b></span><span>UGC CREATIVE</span><span><b>//</b></span><span>AD SCRIPTWRITING</span><span><b>//</b></span><span>CREATIVE TESTING</span><span><b>//</b></span><span>AI AGENTS</span><span><b>//</b></span>
+  <span>AI VIDEO ADS</span><span><b>//</b></span><span>META ADS</span><span><b>//</b></span><span>PERFORMANCE MARKETING</span><span><b>//</b></span><span>UGC CREATIVE</span><span><b>//</b></span><span>AD SCRIPTWRITING</span><span><b>//</b></span><span>CREATIVE TESTING</span><span><b>//</b></span><span>AI AGENTS</span><span><b>//</b></span>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="eyebrow reveal">What I do</div>
+  <h2 class="reveal d1">Ad creative that actually performs</h2>
+  <p class="lead reveal d2">From idea to published ad — AI-powered, tested, and built to convert. <span style="color:var(--cyan)">Tap any card for details.</span></p>
+
+  <div class="featured-card reveal d1" data-modal="aimeta">
+    <div class="fic">⚡</div>
+    <div class="fbody">
+      <span class="badge">FLAGSHIP · AI-RUN</span>
+      <h3>AI-Managed Meta Ads</h3>
+      <p>I don't just run Meta ads — I run them with <b style="color:var(--txt)">AI agents</b>. Creatives, launches, testing, optimisation &amp; scaling get handled automatically, with my human oversight on strategy &amp; spend.</p>
+    </div>
+    <span class="more">Learn how →</span>
+  </div>
+
+  <div class="grid g3">
+    <div class="card reveal d1" data-modal="aiad"><div class="ic">🤖</div><h3>AI Ad Creation</h3><p>AI-generated video &amp; image ads for Instagram &amp; Meta — native, on-brand, scroll-stopping.</p><span class="more">Details →</span></div>
+    <div class="card reveal d2" data-modal="aivideo"><div class="ic">🎬</div><h3>AI Video / UGC</h3><p>Realistic UGC-style video ads in 10+ languages — no studio, no actors, minutes per clip.</p><span class="more">Details →</span></div>
+    <div class="card reveal d3" data-modal="script"><div class="ic">✍️</div><h3>Ad Scriptwriting</h3><p>Hook-first scripts with clear CTAs, written to win the first 3 seconds.</p><span class="more">Details →</span></div>
+    <div class="card reveal d1" data-modal="metaads"><div class="ic">📈</div><h3>Meta Ads</h3><p>Campaign setup, creative testing &amp; scaling — optimising for CPI, CTR &amp; ROAS.</p><span class="more">Details →</span></div>
+    <div class="card reveal d2" data-modal="editing"><div class="ic">✂️</div><h3>Short-Form Editing</h3><p>Reels/Shorts editing with retention pacing, captions/subtitles &amp; sound sync.</p><span class="more">Details →</span></div>
+    <div class="card reveal d3" data-modal="testing"><div class="ic">🧪</div><h3>Creative Testing</h3><p>Multiple variations, fast — find the winning hook before you spend big.</p><span class="more">Details →</span></div>
+  </div>
+</div></section>
+
+<section id="engine"><div class="wrap">
+  <div class="feature reveal">
+    <div class="eyebrow">The differentiator</div>
+    <h2>My AI Video Engine</h2>
+    <p class="lead">An AI agent I built that takes one brief and ships a clean, ad-ready UGC video — with a human quality gate so nothing bad reaches a paid campaign. <b style="color:var(--txt)">7 apps · 10+ Indian languages · minutes per creative.</b></p>
+    <div class="steps">
+      <div class="step"><b>01 · BRIEF</b><span>App, audience, language</span></div>
+      <div class="step"><b>02 · SCRIPT</b><span>AI writes a unique prompt</span></div>
+      <div class="step"><b>03 · QC</b><span>Human approves</span></div>
+      <div class="step"><b>04 · GENERATE</b><span>9:16 clean UGC clip</span></div>
+      <div class="step"><b>05 · DELIVER</b><span>Ready to run as an ad</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="eyebrow reveal">Results</div>
+  <h2 class="reveal d1">Numbers that matter</h2>
+  <p class="lead reveal d2">Real output from campaigns &amp; creative.</p>
+  <div class="stats">
+    <div class="stat reveal d1"><b data-count="34" data-suf="K+">0</b><span>Reach driven</span></div>
+    <div class="stat reveal d2"><b data-count="9" data-suf="K+">0</b><span>Results delivered</span></div>
+    <div class="stat reveal d3"><b data-count="10" data-suf="+">0</b><span>Languages produced</span></div>
+    <div class="stat reveal d4"><b data-count="7" data-suf="">0</b><span>Apps · video ads shipped</span></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="eyebrow reveal">Selected work</div>
+  <h2 class="reveal d1">UGC video ads</h2>
+  <p class="lead reveal d2">AI-generated ad creatives across apps &amp; languages — recent work that performed.</p>
+  <div class="grid g3">
+    <div class="card reveal d1"><div class="vid"><iframe src="https://drive.google.com/file/d/1naG0d-W091u7Rb-mh4cmsEZe8uZQeMsz/preview" allow="autoplay" loading="lazy"></iframe></div><h3 style="font-size:15px">Crickmate</h3><span class="tag">AI VIDEO · HINDI · FANTASY CRICKET</span></div>
+    <div class="card reveal d2"><div class="vid"><iframe src="https://drive.google.com/file/d/1nQ7o8ElbwQqP6gynWAc-AZwgcHFgrzNr/preview" allow="autoplay" loading="lazy"></iframe></div><h3 style="font-size:15px">Audio Jockey</h3><span class="tag">AI VIDEO · HINDI · COLLEGE GIRL</span></div>
+    <div class="card reveal d3"><div class="vid"><iframe src="https://drive.google.com/file/d/1aShy_tuJuRb6yhwIVHHG8XsLE9KSbAi4/preview" allow="autoplay" loading="lazy"></iframe></div><h3 style="font-size:15px">Dostii</h3><span class="tag">AI VIDEO · HINDI · ANONYMOUS CHAT</span></div>
+  </div>
+  <p class="more-line reveal">…and many more recent ads that performed. <a href="https://wa.me/918741833494" target="_blank">Ask for the full reel ↗</a></p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact reveal">
+    <div class="eyebrow" style="display:inline-block">Let's build</div>
+    <h2>Need ad creative that stops the scroll?</h2>
+    <p class="lead" style="margin:10px auto 0">Let's talk about your product and what AI can do for your paid social.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/918741833494" target="_blank" class="btn">WhatsApp me</a>
+      <a href="mailto:vishalsarswat01@gmail.com" class="btn btn-ghost">Email me</a>
+      <a href="https://www.linkedin.com/in/vishal-sarswat-21569a2b1/" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+    <div class="contact-info">📧 <b>vishalsarswat01@gmail.com</b> &nbsp;·&nbsp; 📱 <b>+91 87418 33494</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 VISHAL SARSWAT · AI ADS · PERFORMANCE MARKETING · META ADS · AI VIDEO</div></footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="m-close" id="mClose" aria-label="Close">&#10005;</button>
+    <div class="eyebrow" id="mTag">Service</div>
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <a href="#contact" class="btn m-cta" id="mCta">Get this &rarr;</a>
+  </div>
+</div>
+
+<script>
+  /* ---- scroll reveal ---- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+
+  /* ---- count up ---- */
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+  function runCount(el){
+    const target = +el.dataset.count, suf = el.dataset.suf || '';
+    let n = 0; const step = Math.max(1, Math.ceil(target / 34));
+    const id = setInterval(() => { n += step; if (n >= target){ n = target; clearInterval(id); } el.textContent = n + suf; }, 34);
+  }
+
+  /* ---- service detail modals ---- */
+  const DETAILS = {
+    aimeta: { tag:'Flagship · AI-run', title:'AI-Managed Meta Ads',
+      body:`<p>This is how I work differently. Instead of manually grinding through ad operations, I run a system of <b>AI agents</b> that handle the repetitive, time-heavy parts of Meta advertising — while I keep human control over strategy and spend.</p>
+      <h4>How the AI runs it</h4><ul>
+      <li>AI agents generate &amp; rotate fresh ad creatives on a schedule</li>
+      <li>Campaigns are launched, structured and tagged automatically</li>
+      <li>Performance is monitored continuously — losers paused, winners scaled</li>
+      <li>Every budget-affecting action is checked by me (human-in-the-loop)</li></ul>
+      <h4>What you get</h4><ul>
+      <li>Always-on, tested, optimised campaigns without a big team</li>
+      <li>More creatives tested per week = faster path to a winner</li>
+      <li>Less wasted spend and clear, readable reporting</li></ul>` },
+    aiad: { tag:'Service', title:'AI Ad Creation',
+      body:`<p>On-brand ad creatives — video and image — generated with AI and reviewed by me before anything goes live.</p>
+      <h4>How it works</h4><ul>
+      <li>You share the product, audience &amp; angle</li>
+      <li>AI generates multiple ad variations in your brand voice</li>
+      <li>I quality-check every one — nothing weak ships</li>
+      <li>Delivered ready to upload to Meta / Instagram</li></ul>
+      <h4>What you get</h4><ul>
+      <li>Native, scroll-stopping creatives</li>
+      <li>Any language, produced in minutes</li>
+      <li>Variations built for testing</li></ul>` },
+    aivideo: { tag:'Service', title:'AI Video / UGC',
+      body:`<p>My AI video engine turns one brief into a clean, realistic UGC-style video ad — in 10+ Indian languages.</p>
+      <h4>How it works</h4><ul>
+      <li>Brief &rarr; AI writes a unique script + prompt</li>
+      <li>Generates a 9:16 UGC clip with a real-looking creator &amp; native accent</li>
+      <li>No on-screen text, no watermark — looks like an organic reel</li>
+      <li>Human quality gate before delivery</li></ul>
+      <h4>Proof</h4><ul>
+      <li>7 apps · 10+ languages · minutes per clip</li></ul>` },
+    script: { tag:'Service', title:'Ad Scriptwriting',
+      body:`<p>Hooks win or lose ads in the first 3 seconds. I write scripts engineered around exactly that.</p>
+      <h4>My 5-part framework</h4><ul>
+      <li>Who — one specific person</li>
+      <li>Pain — the exact feeling before your product</li>
+      <li>Shift — what changes when they use it</li>
+      <li>Proof — why it works, in plain words</li>
+      <li>CTA — one action, said twice</li></ul>
+      <h4>What you get</h4><ul>
+      <li>Multiple hook variations for testing</li>
+      <li>Any language, ready to shoot or generate</li></ul>` },
+    metaads: { tag:'Service', title:'Meta Ads',
+      body:`<p>End-to-end Meta (Facebook / Instagram) ad campaigns, run for performance.</p>
+      <h4>How it works</h4><ul>
+      <li>Account &amp; funnel structure setup</li>
+      <li>Audience, placement &amp; budget strategy</li>
+      <li>Creative testing matrix to find winners</li>
+      <li>Scale winners, cut losers, optimise CPI / CTR / ROAS</li></ul>
+      <h4>What you get</h4><ul>
+      <li>Clean, data-driven campaigns</li>
+      <li>Weekly reporting you can actually read</li></ul>` },
+    editing: { tag:'Service', title:'Short-Form Editing',
+      body:`<p>Retention-first short-form editing for Reels, Shorts &amp; ad creatives.</p>
+      <h4>What's included</h4><ul>
+      <li>Hook-led cuts &amp; pacing that hold attention</li>
+      <li>Captions / subtitles + sound sync</li>
+      <li>Clean 9:16, platform-ready exports</li></ul>` },
+    testing: { tag:'Service', title:'Creative Testing',
+      body:`<p>The fastest way to lower your cost per result is to test more — smartly.</p>
+      <h4>How it works</h4><ul>
+      <li>Systematic A/B on hooks, angles &amp; formats</li>
+      <li>Isolate what actually moves the metric</li>
+      <li>Find the winning creative before scaling spend</li></ul>
+      <h4>What you get</h4><ul>
+      <li>Data-backed creative decisions, not guesses</li></ul>` }
+  };
+  const overlay = document.getElementById('overlay');
+  function openModal(key){
+    const d = DETAILS[key]; if(!d) return;
+    document.getElementById('mTag').textContent = d.tag;
+    document.getElementById('mTitle').textContent = d.title;
+    document.getElementById('mBody').innerHTML = d.body;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-modal]').forEach(el => el.addEventListener('click', () => openModal(el.dataset.modal)));
+  document.getElementById('mClose').addEventListener('click', closeModal);
+  document.getElementById('mCta').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
