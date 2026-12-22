@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vishalsarswat01-gif.github.io/sitemap.xml
